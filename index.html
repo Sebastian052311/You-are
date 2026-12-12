@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>You are</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Discover what you are</h1>
+      <h2>Find your unexpected twin</h2>
+    </header>
+
+    <main class="contenedor-central">
+      <span class="crt-dot" aria-hidden="true"></span>
+      <p class="main-label">Identity scan</p>
+      <h1>Which thing are you?</h1>
+      <button type="button" id="discover-button">Start discovery</button>
+      <p>
+        Choose a category below, upload a selfie and discover what you look
+        like.
+      </p>
+    </main>
+
+    <section class="categories" aria-labelledby="categories-title">
+      <h2 id="categories-title">Choose a category</h2>
+      <div class="category-grid">
+        <input
+          type="radio"
+          name="category"
+          id="category-people"
+          value="People"
+        />
+        <label class="category-card" for="category-people">
+          <img src="Charlie.jpeg" alt="Retro illustration of a face" />
+          <span>historical characters</span>
+        </label>
+
+        <input type="radio" name="category" id="category-art" value="Art" />
+        <label class="category-card" for="category-art">
+          <img src="Mona.jpg" alt="Retro illustration of a painting" />
+          <span>Art</span>
+        </label>
+
+        <input
+          type="radio"
+          name="category"
+          id="category-animals"
+          value="Animals"
+        />
+        <label class="category-card" for="category-animals">
+          <img src="Goku.jpg" alt="Retro illustration of an animal" />
+          <span>fictional characters</span>
+        </label>
+
+        <input
+          type="radio"
+          name="category"
+          id="category-objects"
+          value="Objects"
+        />
+        <label class="category-card" for="category-objects">
+          <img src="tetera.jpeg" alt="Retro illustration of an object" />
+          <span>Objects</span>
+        </label>
+      </div>
+    </section>
+
+    <script>
+      document
+        .querySelector("#discover-button")
+        .addEventListener("click", () => {
+          document
+            .querySelector(".categories")
+            .scrollIntoView({ behavior: "smooth" });
+        });
+    </script>
+
+    <article>
+      <h2>What is this page for?</h2>
+      <p>
+        This is a free and simple website. <br />
+        Use it as a conversation starter or a game at parties, gatherings,
+        chats, or dates. Honestly, it does not matter; the important thing is
+        that you have fun, hehe.
+      </p>
+    </article>
+
+    <article>
+      <h2>Test Article One</h2>
+      <p>
+        hola perra, esto es texto aleatorio de testeo jeje <br />
+        Perra Perra Perra Perra Perra Perra Perra Perra Perra Perra
+      </p>
+    </article>
+
+    <article>
+      <h2>Test Article Two</h2>
+      <p>
+        hola perra, esto es texto aleatorio de testeo jeje <br />
+        Perra Perra Perra Perra Perra Perra Perra Perra Perra Perra
+      </p>
+    </article>
+
+    <article>
+      <h2>Test Article Three</h2>
+      <p>
+        hola perra, esto es texto aleatorio de testeo jeje <br />
+        Perra Perra Perra Perra Perra Perra Perra Perra Perra Perra
+      </p>
+    </article>
+
+    <article>
+      <h2>Test Article Four</h2>
+      <p>
+        hola perra, esto es texto aleatorio de testeo jeje <br />
+        Perra Perra Perra Perra Perra Perra Perra Perra Perra Perra
+      </p>
+    </article>
+
+    <article>
+      <h2>Test Article Five</h2>
+      <p>
+        hola perra, esto es texto aleatorio de testeo jeje <br />
+        Perra Perra Perra Perra Perra Perra Perra Perra Perra Perra
+      </p>
+    </article>
+  </body>
+</html>

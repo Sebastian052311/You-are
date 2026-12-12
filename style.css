@@ -1,0 +1,332 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-image: url(BG.png);
+  background-size: cover; /* hace que la imagen cubra toda la pantalla */
+  background-repeat: no-repeat; /* evita que se repita */
+  background-attachment: fixed; /* mantiene la imagen fija al hacer scroll */
+  background-position: center;
+  color: #1f1f1f;
+  font-family: Tahoma, "Microsoft Sans Serif", Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 64px;
+  scroll-behavior: smooth;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: saturate(115%);
+}
+
+header,
+.contenedor-central,
+.categories,
+article {
+  position: relative;
+  z-index: 1;
+}
+
+header {
+  width: 100%;
+  text-align: center;
+  padding: 26px 20px 18px;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px #315d82;
+}
+
+header h1 {
+  color: #ffffff;
+  font-size: 45px;
+  text-shadow: 1px 2px 2px #315d82;
+  margin: 0 0 5px;
+}
+
+header h2 {
+  color: #eff7ff;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.contenedor-central {
+  position: relative;
+  width: min(700px, calc(100% - 32px));
+  margin: 20px 0 36px;
+  padding: 68px 40px 34px;
+  text-align: center;
+  background: #ece9d8;
+  border: 1px solid #003c74;
+  border-radius: 8px 8px 4px 4px;
+  box-shadow: 0 12px 28px rgba(25, 68, 116, 0.35);
+}
+
+.contenedor-central::before {
+  content: "You Are - Visual Finder";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  height: 27px;
+  padding: 5px 9px;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, #0a78df 0%, #0860c8 45%, #064bac 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  line-height: 17px;
+  text-shadow: 1px 1px 1px #00366f;
+}
+
+.crt-dot {
+  display: none;
+}
+
+.main-label {
+  color: #5a5a50;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: none;
+  margin-bottom: 12px;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+}
+
+.contenedor-central h1 {
+  color: #215da3;
+  font-size: 38px;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
+  text-shadow: none;
+}
+
+.contenedor-central p:last-child {
+  max-width: 520px;
+  margin: 20px auto 0;
+  color: #4a4a44;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+button {
+  min-width: 190px;
+  margin: 4px 0 0;
+  padding: 8px 22px;
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e9edf4 55%,
+    #d4d9e3 56%,
+    #f7f8fa 100%
+  );
+  color: #1f1f1f;
+  box-shadow:
+    inset 1px 1px 0 #ffffff,
+    1px 1px 0 #7b7b7b;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: filter 120ms ease;
+}
+
+button:hover {
+  filter: brightness(1.05);
+  border-color: #0054e3;
+}
+
+button:active {
+  box-shadow: inset 1px 1px 3px #7b7b7b;
+}
+
+button:focus-visible,
+.category-card:focus-within {
+  outline: 1px dotted #000000;
+  outline-offset: 3px;
+}
+
+.categories {
+  width: min(900px, calc(100% - 32px));
+  text-align: center;
+  scroll-margin-top: 24px;
+}
+
+.categories h2 {
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 8px 16px;
+  border: 1px solid #003c74;
+  background: #ece9d8;
+  color: #215da3;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  box-shadow: 2px 2px 0 #6f6f64;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.category-grid input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.category-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 210px;
+  border: 1px solid #7f9db9;
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: 3px 3px 0 #d3d2c8;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease;
+}
+
+.category-card:hover {
+  transform: translateY(-2px);
+  border-color: #0054e3;
+  box-shadow: 3px 5px 0 #c1c6b6;
+}
+
+.category-card img {
+  width: 100%;
+  height: 158px;
+  object-fit: cover;
+  border-bottom: 1px solid #b6bdc6;
+  filter: none;
+  transition:
+    filter 160ms ease,
+    transform 160ms ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.02);
+}
+
+.category-card span {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  color: #1f1f1f;
+  background: #ece9d8;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.category-grid input:checked + .category-card {
+  border: 2px solid #0054e3;
+  box-shadow:
+    inset 0 0 0 2px #dfe9ff,
+    3px 5px 0 #c1c6b6;
+  transform: translateY(-2px);
+}
+
+.category-grid input:checked + .category-card::after {
+  content: "Seleccionada";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 6px;
+  border: 1px solid #003c74;
+  background: #316ac5;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: 1px 1px 0 #ffffff inset;
+}
+
+article {
+  position: relative;
+  width: min(700px, calc(100% - 32px));
+  margin: 20px 0 24px;
+  padding: 24px 28px;
+  border: 1px solid #7f9db9;
+  border-top: 6px solid #316ac5;
+  border-radius: 4px;
+  background: rgba(236, 233, 216, 0.94);
+  color: #1f1f1f;
+  box-shadow:
+    3px 4px 0 #c1c6b6,
+    0 10px 28px rgba(0, 60, 116, 0.18);
+  backdrop-filter: blur(2px);
+}
+
+article h2 {
+  margin-bottom: 10px;
+  color: #215da3;
+  font-size: 18px;
+}
+
+article p {
+  color: #4a4a44;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 20px 16px 12px;
+  }
+
+  .eyebrow {
+    letter-spacing: 2px;
+  }
+
+  .contenedor-central {
+    width: calc(100% - 32px);
+    padding: 36px 20px 32px;
+  }
+
+  .contenedor-central h1 {
+    font-size: 32px;
+  }
+
+  .category-grid {
+    gap: 12px;
+  }
+
+  .category-card {
+    height: 190px;
+  }
+
+  .category-card img {
+    height: 138px;
+  }
+}
