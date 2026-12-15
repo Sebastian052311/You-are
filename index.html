@@ -15,8 +15,9 @@
     <main class="contenedor-central">
       <span class="crt-dot" aria-hidden="true"></span>
       <p class="main-label">Identity scan</p>
-      <h1>Which thing are you?</h1>
-      <button type="button" id="discover-button">Start discovery</button>
+      <h1>you look like an... uhmmmmmm</h1>
+      <button type="button" id="discover-button">Idk discover it!!</button>
+      <input type="file" id="image-upload" accept="image/*" hidden />
       <p>
         Choose a category below, upload a selfie and discover what you look
         like.
@@ -29,15 +30,20 @@
         <input
           type="radio"
           name="category"
-          id="category-people"
-          value="People"
+          id="category-history"
+          value="history"
         />
-        <label class="category-card" for="category-people">
+        <label class="category-card" for="category-history">
           <img src="Charlie.jpeg" alt="Retro illustration of a face" />
           <span>historical characters</span>
         </label>
 
-        <input type="radio" name="category" id="category-art" value="Art" />
+        <input
+          type="radio"
+          name="category"
+          id="category-art"
+          value="Art"
+        />
         <label class="category-card" for="category-art">
           <img src="Mona.jpg" alt="Retro illustration of a painting" />
           <span>Art</span>
@@ -67,16 +73,6 @@
       </div>
     </section>
 
-    <script>
-      document
-        .querySelector("#discover-button")
-        .addEventListener("click", () => {
-          document
-            .querySelector(".categories")
-            .scrollIntoView({ behavior: "smooth" });
-        });
-    </script>
-
     <article>
       <h2>What is this page for?</h2>
       <p>
@@ -87,44 +83,32 @@
       </p>
     </article>
 
-    <article>
-      <h2>Test Article One</h2>
-      <p>
-        hola perra, esto es texto aleatorio de testeo jeje <br />
-        Perra Perra Perra Perra Perra Perra Perra Perra Perra Perra
-      </p>
-    </article>
+    <dialog class="consent-dialog" id="processing-consent">
+      <div class="consent-card" role="document">
+        <h2>Consentimiento de procesamiento</h2>
+        <p>
+          Al continuar, autorizas a You Are a procesar temporalmente la fotografía
+          que proporciones exclusivamente para analizar sus características
+          visuales y compararlas con nuestro catálogo.
+        </p>
+        <p>
+          La fotografía no se conservará después del procesamiento, no se utilizará
+          para entrenar modelos de inteligencia artificial ni se incorporará a
+          nuestra base de datos.
+        </p>
+        <label class="consent-check">
+          <input type="checkbox" id="processing-consent-check" />
+          <span>He leído y acepto el procesamiento temporal de mi fotografía.</span>
+        </label>
+        <div class="consent-actions">
+          <button type="button" class="consent-cancel">Cancelar</button>
+          <button type="button" id="processing-consent-accept" disabled>
+            Continuar
+          </button>
+        </div>
+      </div>
+    </dialog>
 
-    <article>
-      <h2>Test Article Two</h2>
-      <p>
-        hola perra, esto es texto aleatorio de testeo jeje <br />
-        Perra Perra Perra Perra Perra Perra Perra Perra Perra Perra
-      </p>
-    </article>
-
-    <article>
-      <h2>Test Article Three</h2>
-      <p>
-        hola perra, esto es texto aleatorio de testeo jeje <br />
-        Perra Perra Perra Perra Perra Perra Perra Perra Perra Perra
-      </p>
-    </article>
-
-    <article>
-      <h2>Test Article Four</h2>
-      <p>
-        hola perra, esto es texto aleatorio de testeo jeje <br />
-        Perra Perra Perra Perra Perra Perra Perra Perra Perra Perra
-      </p>
-    </article>
-
-    <article>
-      <h2>Test Article Five</h2>
-      <p>
-        hola perra, esto es texto aleatorio de testeo jeje <br />
-        Perra Perra Perra Perra Perra Perra Perra Perra Perra Perra
-      </p>
-    </article>
+    <script src="app.js"></script>
   </body>
 </html>
