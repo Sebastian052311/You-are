@@ -7,6 +7,19 @@ const processingConsentCheck = document.querySelector(
 const processingConsentAccept = document.querySelector(
   "#processing-consent-accept",
 );
+const categoryInputs = document.querySelectorAll('input[name="category"]');
+
+const updateDiscoverButton = () => {
+  discoverButton.disabled = !document.querySelector(
+    'input[name="category"]:checked:not(:disabled)',
+  );
+};
+
+categoryInputs.forEach((categoryInput) => {
+  categoryInput.addEventListener("change", updateDiscoverButton);
+});
+
+updateDiscoverButton();
 
 discoverButton.addEventListener("click", () => {
   processingConsentCheck.checked = false;

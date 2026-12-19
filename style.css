@@ -220,6 +220,12 @@ button:active {
   box-shadow: inset 1px 1px 3px #7b7b7b;
 }
 
+button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
 button:focus-visible,
 .category-card:focus-within {
   outline: 1px dotted #000000;
