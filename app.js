@@ -41,3 +41,29 @@ imageUpload.addEventListener("change", () => {
     imageUpload.value = "";
   }
 });
+
+document.querySelector("#page-background").addEventListener("change", (event) => {
+  document.body.style.backgroundImage = `url("${event.target.value}")`;
+});
+
+document
+  .querySelector("#download-background")
+  .addEventListener("click", async () => {
+    const selectedBackground = document.querySelector("#background-version");
+    const backgroundUrl = selectedBackground.value;
+    const response = await fetch(backgroundUrl);
+
+    if (!response.ok) {
+      alert("No se pudo descargar el fondo seleccionado.");
+      return;
+    }
+
+    const blob = await response.blob();
+    const downloadUrl = URL.createObjectURL(blob);
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = downloadUrl;
+    downloadLink.download = backgroundUrl.split("/").pop();
+    downloadLink.click();
+    URL.revokeObjectURL(downloadUrl);
+  });
